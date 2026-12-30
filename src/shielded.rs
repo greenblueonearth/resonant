@@ -808,7 +808,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "generates Orchard proving parameters and a proof; run explicitly for crypto integration verification"]
     fn orchard_wallet_builds_a_transaction_with_verified_proof_and_signatures() {
         let recipient = OrchardWallet::new();
         recipient.validate().unwrap();

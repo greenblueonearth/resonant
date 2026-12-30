@@ -61,7 +61,14 @@ fn local_demo_transaction_is_not_authorized_for_consensus() {
 
 #[test]
 fn authorization_rejects_modified_signature() {
-    assert_rejected_after_tampering(|tx| tx.signature.replace_range(0..2, "00"));
+    assert_rejected_after_tampering(|tx| {
+        let replacement = if tx.signature.starts_with('0') {
+            "1"
+        } else {
+            "0"
+        };
+        tx.signature.replace_range(0..1, replacement);
+    });
 }
 
 #[test]
